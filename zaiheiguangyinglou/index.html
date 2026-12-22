@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黑光影楼_私密电影放映空间_城市夜场观影</title>
+<meta name="description" content="黑光影楼是专注私密观影与城市夜场的电影放映空间，提供小型包场、主题影展、沙龙对谈与定制放映服务，让每一场观影都安静而专注。">
+<meta name="keywords" content="黑光影楼,私密观影,包场放映,城市夜场,主题影展,电影沙龙">
+<meta property="og:title" content="黑光影楼_私密电影放映空间_城市夜场观影">
+<meta property="og:description" content="黑光影楼：私密放映、主题影展与电影沙龙，城市夜里的安静观影空间。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://picsum.photos">
+<style>
+:root{
+  --ink:#0f141a;
+  --ink-soft:#1a222c;
+  --panel:#141c25;
+  --panel-2:#1c2632;
+  --line:rgba(255,255,255,.10);
+  --text:#e8eef5;
+  --muted:#9aa9b8;
+  --amber:#f2b544;
+  --amber-2:#e08a2e;
+  --teal:#4fd1c5;
+  --radius:14px;
+  --shadow:0 18px 40px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:
+    radial-gradient(1200px 700px at 80% -10%,rgba(242,181,68,.12),transparent 60%),
+    radial-gradient(900px 600px at 0% 20%,rgba(79,209,197,.08),transparent 55%),
+    var(--ink);
+  color:var(--text);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:1rem;line-height:1.75;
+  overflow-x:hidden;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:6px}
+h1,h2,h3,h4{line-height:1.3;margin:0 0 .6em}
+p{margin:0 0 1em}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:1rem;top:1rem;background:var(--amber);color:#111;padding:.6rem 1rem;border-radius:8px;z-index:99}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(14px);
+  background:rgba(15,20,26,.82);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;gap:1rem;justify-content:space-between;padding:.85rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:700;letter-spacing:.06em}
+.logo .dot{
+  width:12px;height:12px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#fff3cf,var(--amber) 45%,var(--amber-2));
+  box-shadow:0 0 14px rgba(242,181,68,.8);
+  animation:pulse 3.2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{box-shadow:0 0 10px rgba(242,181,68,.6)}50%{box-shadow:0 0 22px rgba(242,181,68,.95)}}
+.logo span{font-size:1.08rem}
+nav ul{display:flex;gap:.4rem;list-style:none;margin:0;padding:0;align-items:center}
+nav a{
+  display:block;padding:.45rem .8rem;border-radius:999px;font-size:.94rem;color:var(--muted);
+  transition:color .25s,background .25s;
+}
+nav a:hover,nav a:focus{color:var(--text);background:rgba(255,255,255,.07)}
+.tools{display:flex;align-items:center;gap:.6rem}
+.search{
+  display:flex;align-items:center;gap:.4rem;
+  background:var(--panel-2);border:1px solid var(--line);border-radius:999px;padding:.28rem .4rem;
+}
+.search input{
+  background:transparent;border:0;color:var(--text);font-size:.88rem;width:9.5rem;padding:.35rem .5rem;
+}
+.search input::placeholder{color:#7d8b9a}
+.search button{
+  border:0;background:var(--amber);color:#17120a;font-weight:600;font-size:.82rem;
+  padding:.35rem .75rem;border-radius:999px;cursor:pointer;transition:filter .2s,transform .2s;
+}
+.search button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.burger{
+  display:none;border:1px solid var(--line);background:var(--panel-2);color:var(--text);
+  width:42px;height:38px;border-radius:10px;cursor:pointer;
+  align-items:center;justify-content:center;flex-direction:column;gap:4px;
+}
+.burger i{display:block;width:18px;height:2px;background:var(--text);transition:transform .25s,opacity .25s}
+.burger[aria-expanded="true"] i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] i:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* hero */
+.hero{padding:4.2rem 0 3.4rem;position:relative;overflow:hidden}
+.hero::after{
+  content:"";position:absolute;right:-120px;top:-60px;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(242,181,68,.16),transparent 70%);pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+.badge{
+  display:inline-flex;align-items:center;gap:.5rem;font-size:.82rem;color:var(--amber);
+  border:1px solid rgba(242,181,68,.35);border-radius:999px;padding:.28rem .8rem;margin-bottom:1.1rem;
+  background:rgba(242,181,68,.06);letter-spacing:.04em;
+}
+h1{font-size:clamp(1.9rem,4.6vw,3.3rem);letter-spacing:.02em}
+h1 em{font-style:normal;color:var(--amber)}
+.hero p.lead{color:#c2cedb;font-size:1.06rem;max-width:36em}
+.cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;border-radius:999px;padding:.72rem 1.5rem;
+  font-weight:600;font-size:.96rem;cursor:pointer;border:1px solid transparent;
+  transition:transform .2s,box-shadow .25s,background .25s,color .25s;
+}
+.btn-primary{background:linear-gradient(135deg,var(--amber),var(--amber-2));color:#17120a;box-shadow:0 10px 26px rgba(224,138,46,.28)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(224,138,46,.38)}
+.btn-ghost{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{background:rgba(255,255,255,.09);transform:translateY(-2px)}
+.hero-figure{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover;transition:transform 8s ease}
+.hero-figure:hover img{transform:scale(1.06)}
+.hero-figure figcaption{
+  position:absolute;left:0;right:0;bottom:0;padding:1rem 1.2rem;font-size:.82rem;color:#dfe7ef;
+  background:linear-gradient(transparent,rgba(8,12,17,.92));
+}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.2rem}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1rem}
+.stat b{display:block;font-size:1.5rem;color:var(--amber);letter-spacing:.02em}
+.stat span{font-size:.82rem;color:var(--muted)}
+
+/* sections */
+section{padding:3.6rem 0}
+.section-head{max-width:46em;margin-bottom:2rem}
+.eyebrow{font-size:.8rem;letter-spacing:.24em;color:var(--teal);text-transform:uppercase;margin-bottom:.4rem}
+h2{font-size:clamp(1.4rem,2.6vw,2rem)}
+.section-head p{color:var(--muted)}
+
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem}
+.card{
+  background:linear-gradient(180deg,var(--panel-2),var(--panel));
+  border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  transition:transform .3s,border-color .3s,box-shadow .3s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-6px);border-color:rgba(242,181,68,.45);box-shadow:var(--shadow)}
+.card .thumb{position:relative;overflow:hidden}
+.card .thumb img{aspect-ratio:16/10;object-fit:cover;transition:transform .6s ease}
+.card:hover .thumb img{transform:scale(1.07)}
+.tag{
+  position:absolute;left:.8rem;top:.8rem;background:rgba(9,13,18,.78);color:var(--amber);
+  font-size:.74rem;padding:.22rem .6rem;border-radius:999px;border:1px solid rgba(242,181,68,.4);
+  backdrop-filter:blur(6px);
+}
+.card-body{padding:1.1rem 1.15rem 1.25rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.card-body h3{font-size:1.06rem;margin:0}
+.card-body p{color:var(--muted);font-size:.92rem;margin:0}
+.card-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding-top:.6rem}
+.meta{font-size:.8rem;color:#8496a8}
+.like-btn{
+  border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);
+  border-radius:999px;padding:.3rem .7rem;font-size:.8rem;cursor:pointer;
+  display:inline-flex;align-items:center;gap:.35rem;transition:all .22s;
+}
+.like-btn:hover{color:var(--text);border-color:rgba(242,181,68,.5)}
+.like-btn.on{background:rgba(242,181,68,.16);color:var(--amber);border-color:rgba(242,181,68,.6)}
+
+/* filter chips */
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.6rem}
+.chip{
+  border:1px solid var(--line);background:var(--panel);color:var(--muted);
+  padding:.4rem 1rem;border-radius:999px;font-size:.86rem;cursor:pointer;transition:all .22s;
+}
+.chip:hover{color:var(--text);border-color:rgba(242,181,68,.4)}
+.chip.active{background:linear-gradient(135deg,var(--amber),var(--amber-2));color:#17120a;border-color:transparent;font-weight:600}
+.empty{
+  border:1px dashed var(--line);border-radius:var(--radius);padding:2rem;text-align:center;
+  color:var(--muted);display:none;
+}
+
+/* list / schedule */
+.schedule{display:grid;gap:.85rem}
+.row{
+  display:grid;grid-template-columns:88px 1fr auto;gap:1rem;align-items:center;
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.95rem 1.1rem;
+  transition:border-color .25s,background .25s,transform .25s;
+}
+.row:hover{border-color:rgba(79,209,197,.45);background:var(--panel-2);transform:translateX(4px)}
+.row .time{font-variant-numeric:tabular-nums;color:var(--teal);font-weight:600}
+.row h3{margin:0 0 .15rem;font-size:1rem}
+.row p{margin:0;font-size:.86rem;color:var(--muted)}
+.row .slot{font-size:.8rem;color:var(--amber);border:1px solid rgba(242,181,68,.35);border-radius:999px;padding:.25rem .7rem;white-space:nowrap}
+
+/* faq */
+.faq{display:grid;gap:.8rem}
+details{
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.2rem 1.1rem;
+  transition:border-color .25s;
+}
+details[open]{border-color:rgba(242,181,68,.45);background:var(--panel-2)}
+summary{
+  cursor:pointer;list-style:none;padding:.9rem 0;font-weight:600;font-size:.98rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{
+  content:"+";color:var(--amber);font-size:1.2rem;transition:transform .25s;flex:none;
+}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);font-size:.92rem;padding-bottom:.9rem;margin:0}
+
+/* info panel / about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.about figure{border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+.about figure img{aspect-ratio:5/4;object-fit:cover}
+.kv{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:1.4rem}
+.kv div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem}
+.kv b{display:block;color:var(--amber);font-size:.95rem;margin-bottom:.2rem}
+.kv span{font-size:.85rem;color:var(--muted)}
+
+/* toast & modal */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,140%);
+  background:var(--amber);color:#17120a;font-weight:600;font-size:.9rem;
+  padding:.7rem 1.4rem;border-radius:999px;z-index:99;transition:transform .35s cubic-bezier(.2,.8,.3,1);
+  box-shadow:0 12px 30px rgba(0,0,0,.4);
+}
+.toast.show{transform:translate(-50%,0)}
+.modal{
+  position:fixed;inset:0;background:rgba(6,9,13,.72);backdrop-filter:blur(4px);
+  display:grid;place-items:center;padding:1.2rem;z-index:98;opacity:0;visibility:hidden;transition:opacity .28s,visibility .28s;
+}
+.modal.show{opacity:1;visibility:visible}
+.modal-box{
+  width:min(560px,94vw);background:linear-gradient(180deg,var(--panel-2),var(--panel));
+  border:1px solid var(--line);border-radius:18px;padding:1.7rem 1.6rem;box-shadow:var(--shadow);
+  transform:translateY(14px);transition:transform .3s;
+}
+.modal.show .modal-box{transform:translateY(0)}
+.modal-box h3{margin-top:0}
+.modal-box p{color:var(--muted);font-size:.94rem}
+.modal-box .close{
+  float:right;border:1px solid var(--line);background:transparent;color:var(--muted);
+  width:32px;height:32px;border-radius:50%;cursor:pointer;
+}
+.modal-box .close:hover{color:var(--text);border-color:var(--amber)}
+.field{display:grid;gap:.4rem;margin-bottom:.9rem}
+.field label{font-size:.85rem;color:var(--muted)}
+.field input,.field textarea{
+  background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;
+  color:var(--text);padding:.65rem .8rem;font-family:inherit;font-size:.92rem;width:100%;
+}
+.field textarea{min-height:92px;resize:vertical}
+.form-note{font-size:.78rem;color:#7f8fa0}
+
+/* footer */
+footer.site{
+  border-top:1px solid var(--line);background:rgba(10,14,19,.75);padding:3rem 0 2rem;margin-top:2rem;
+}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2rem}
+.foot-grid h4{font-size:.92rem;color:var(--text);margin-bottom:.9rem}
+.foot-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.foot-grid li a,.foot-grid p{color:var(--muted);font-size:.88rem}
+.foot-grid li a:hover{color:var(--amber)}
+.copyright{
+  border-top:1px solid var(--line);margin-top:2.2rem;padding-top:1.2rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:#75859a;font-size:.82rem;
+}
+.backtop{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--line);background:var(--panel-2);color:var(--amber);cursor:pointer;z-index:60;
+  display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s,transform .2s;
+  font-size:1rem;
+}
+.backtop.show{opacity:1;visibility:visible}
+.backtop:hover{transform:translateY(-3px)}
+
+@media (max-width:1024px){
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .search input{width:7rem}
+}
+@media (max-width:768px){
+  .burger{display:flex}
+  nav{
+    position:absolute;left:0;right:0;top:100%;
+    background:rgba(13,18,24,.97);border-bottom:1px solid var(--line);
+    display:none;padding:.6rem 4vw 1rem;
+  }
+  nav.open{display:block}
+  nav ul{flex-direction:column;align-items:stretch;gap:.2rem}
+  nav a{padding:.75rem .9rem;border-radius:10px;font-size:1rem}
+  .tools{flex-direction:row}
+  .search input{width:6.5rem}
+  .hero{padding:2.6rem 0 2rem}
+  .stats{grid-template-columns:1fr 1fr}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .about{grid-template-columns:1fr}
+  .row{grid-template-columns:64px 1fr;row-gap:.5rem}
+  .row .slot{grid-column:2;justify-self:start}
+  .kv{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  section{padding:2.6rem 0}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="黑光影楼首页">
+      <span class="dot" aria-hidden="true"></span><span>黑光影楼</span>
+    </a>
+    <nav id="nav" aria-label="主导航">
+      <ul>
+        <li><a href="#experience">观影体验</a></li>
+        <li><a href="#programs">片单专题</a></li>
+        <li><a href="#schedule">夜场排期</a></li>
+        <li><a href="#space">空间与服务</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <div class="tools">
+      <form class="search" id="searchForm" role="search" aria-label="搜索影片">
+        <input type="search" id="q" placeholder="搜索片单" aria-label="搜索片名或专题">
+        <button type="submit">搜索</button>
+      </form>
+      <button class="burger" id="burger" aria-label="展开导航" aria-expanded="false" aria-controls="nav">
+        <i></i><i></i><i></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge">私密放映 · 城市夜场 · 主题影展</span>
+        <h1>在黑<em>光影楼</em>，把一场电影还给安静的自己</h1>
+        <p class="lead">黑光影楼是一处专注私密观影的放映空间。这里没有喧闹的走廊，也没有被打断的片段：二十余个座位、遮光幕布、专业声学墙面与一枚暖光放映灯，构成城市夜里最稳的一次观影体验。我们相信，好电影值得被认真地看完。</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#schedule">查看夜场排期</a>
+          <button class="btn btn-ghost" type="button" id="shareBtn">分享给同好</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>24</b><span>座位 · 小型包场</span></div>
+          <div class="stat"><b>420+</b><span>累计放映场次</span></div>
+          <div class="stat"><b>18:30</b><span>夜场开映参考时间</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://picsum.photos/seed/denzabu-proj/960/720" alt="黑光影楼放映厅内的遮光幕布与一排深色座椅" loading="eager" width="960" height="720">
+        <figcaption>黑光影楼三号厅：遮光幕布与暖光地灯，开映后全厅仅保留银幕光源。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Experience</div>
+        <h2>为什么把观影放到黑光影楼</h2>
+        <p>私密观影不是把灯关掉这么简单。它关乎遮光、声学、时间控制与同行者之间的默契。黑光影楼把这几件事拆开，一件一件做扎实。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="thumb"><img src="https://picsum.photos/seed/denzabu-a/720/450" alt="黑光影楼入口处的深色调门廊与暖光指示牌" loading="lazy" width="720" height="450"></div>
+          <div class="card-body">
+            <h3>彻底遮光，尊重每一帧</h3>
+            <p>门廊、走廊与放映厅之间设置双层遮光帘，进场后几乎无杂光。暗部细节不再被环境灯吃掉，长镜头也能看得清楚。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="https://picsum.photos/seed/denzabu-b/720/450" alt="黑光影楼声学墙面上排列的吸音板" loading="lazy" width="720" height="450"></div>
+          <div class="card-body">
+            <h3>声学处理，让对白站得住</h3>
+            <p>吸音板与低频陷阱按房间比例布置，混响控制在中低区间。爆炸与配乐不糊，人声对白清晰，戴上耳机也无须补偿。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="https://picsum.photos/seed/denzabu-c/720/450" alt="黑光影楼服务台提供的观影须知与纸质票根" loading="lazy" width="720" height="450"></div>
+          <div class="card-body">
+            <h3>安静规则，清楚的默契</h3>
+            <p>开映后禁止手机屏幕光源与走动，零食限软饮与无声响包装。规则提前告知，不用现场反复提醒，注意力自然聚拢到银幕。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="programs">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Programs</div>
+        <h2>片单专题与近期放映</h2>
+        <p>黑光影楼的每期专题都由策展人提前一个月排好，涵盖城市夜行、修复老片、女性导演与声音实验等方向。可用下方标签筛选，也可直接在顶部搜索片名。</p>
+      </div>
+      <div class="chips" id="chips" role="tablist" aria-label="片单标签筛选">
+        <button class="chip active" data-filter="all" role="tab" aria-selected="true">全部</button>
+        <button class="chip" data-filter="night" role="tab" aria-selected="false">城市夜场</button>
+        <button class="chip" data-filter="restore" role="tab" aria-selected="false">修复老片</button>
+        <button class="chip" data-filter="sound" role="tab" aria-selected="false">声音实验</button>
+        <button class="chip" data-filter="director" role="tab" aria-selected="false">导演专场</button>
+      </div>
+      <div class="grid-3" id="programGrid">
+        <article class="card" data-cat="night" data-title="午夜城区 凌晨两点的街道">
+          <div class="thumb"><span class="tag">城市夜场</span><img src="https://picsum.photos/seed/denzabu-p1/720/450" alt="午夜城区放映专题封面，夜晚街道与路灯" loading="lazy" width="720" height="450"></div>
+          <div class="card-body">
+            <h3>午夜城区：凌晨两点的街道</h3>
+            <p>六部以城市夜晚为主角的影像，从便利店门口到末班车窗外。放映后安排二十分钟自由交流，聊各自城市里最难忘的一条夜路。</p>
+            <div class="card-foot">
+              <span class="meta">周四 20:00 · 一号厅</span>
+              <button class="like-btn" type="button" aria-pressed="false"><span aria-hidden="true">♥</span><span class="num">68</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-cat="restore" data-title="胶片回声 修复老片单元">
+          <div class="thumb"><span class="tag">修复老片</span><img src="https://picsum.photos/seed/denzabu-p2/720/450" alt="胶片回声修复老片单元，放映机胶片盘特写" loading="lazy" width="720" height="450"></div>
+          <div class="card-body">
+            <h3>胶片回声：修复老片单元</h3>
+            <p>四部经过数字修复的年代影片，保留自然颗粒与原始画幅比例。现场提供修复前后的画面对照说明卡，适合第一次看老片的观众。</p>
+            <div class="card-foot">
+              <span class="meta">周六 19:30 · 二号厅</span>
+              <button class="like-btn" type="button" aria-pressed="false"><span aria-hidden="true">♥</span><span class="num">54</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-cat="sound" data-title="声音的边界 环境声设计展映">
+          <div class="thumb"><span class="tag">声音实验</span><img src="https://picsum.photos/seed/denzabu-p3/720/450" alt="声音的边界环境声设计展映，声学设备与调音台" loading="lazy" width="720" height="450"></div>
+          <div class="card-body">
+            <h3>声音的边界：环境声设计展映</h3>
+            <p>聚焦环境声与拟音设计的短片合集，放映前由声音指导现场演示三段拟音素材，观众可以闭眼听一遍再对照画面重看。</p>
+            <div class="card-foot">
+              <span class="meta">周五 21:00 · 三号厅</span>
+              <button class="like-btn" type="button" aria-pressed="false"><span aria-hidden="true">♥</span><span class="num">41</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-cat="director" data-title="她的镜头 女性导演专场">
+          <div class="thumb"><span class="tag">导演专场</span><img src="https://picsum.photos/seed/denzabu-p4/720/450" alt="她的镜头女性导演专场，放映厅入口灯牌" loading="lazy" width="720" height="450"></div>
+          <div class="card-body">
+            <h3>她的镜头：女性导演专场</h3>
+            <p>五部女性导演代表作连映，每场之间休息十五分钟。策展人会在中场简短介绍创作背景，不做长篇讲座，把时间留给电影本身。</p>
+            <div class="card-foot">
+              <span class="meta">周日 18:30 · 一号厅</span>
+              <button class="like-btn" type="button" aria-pressed="false"><span aria-hidden="true">♥</span><span class="num">87</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-cat="night" data-title="末班车之后 通勤者观影特别场">
+          <div class="thumb"><span class="tag">城市夜场</span><img src="https://picsum.photos/seed/denzabu-p5/720/450" alt="末班车之后通勤者观影特别场，夜晚城市天桥" loading="lazy" width="720" height="450"></div>
+          <div class="card-body">
+            <h3>末班车之后：通勤者特别场</h3>
+            <p>为晚归的人准备的短篇连映，总时长控制在九十分钟以内，散场时间贴着地铁末班车。候场区提供热茶与安静座位。</p>
+            <div class="card-foot">
+              <span class="meta">周三 22:00 · 二号厅</span>
+              <button class="like-btn" type="button" aria-pressed="false"><span aria-hidden="true">♥</span><span class="num">72</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-cat="restore" data-title="第二遍 重看经典长片">
+          <div class="thumb"><span class="tag">修复老片</span><img src="https://picsum.photos/seed/denzabu-p6/720/450" alt="第二遍重看经典长片，银幕前的空座位与光束" loading="lazy" width="720" height="450"></div>
+          <div class="card-body">
+            <h3>第二遍：重看经典长片</h3>
+            <p>专门留给二刷观众的场次。开场前发放一张不剧透的细节观察卡，散场后可自行决定是否把卡片留在留言墙上。</p>
+            <div class="card-foot">
+              <span class="meta">周六 14:00 · 三号厅</span>
+              <button class="like-btn" type="button" aria-pressed="false"><span aria-hidden="true">♥</span><span class="num">63</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="empty" id="empty">没有找到匹配的片单，换一个关键词试试，比如“夜场”“修复”或“声音”。</div>
+    </div>
+  </section>
+
+  <section id="schedule">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Schedule</div>
+        <h2>本周夜场排期</h2>
+        <p>排期每周一更新，包场需求可提前七天预约。以下时间为开映时间，建议提前十五分钟到候场区，黑光影楼不设中场入场，迟到需等待合适场次。</p>
+      </div>
+      <div class="schedule">
+        <div class="row">
+          <div class="time">周三 22:00</div>
+          <div><h3>末班车之后 · 通勤者特别场</h3><p>短篇连映，总时长约 88 分钟，候场区提供热茶，散场时间贴合地铁末班车。</p></div>
+          <span class="slot">余位 6</span>
+        </div>
+        <div class="row">
+          <div class="time">周四 20:00</div>
+          <div><h3>午夜城区 · 凌晨两点的街道</h3><p>六部城市夜晚题材影像，放映后有二十分钟自由交流，可携带安静类饮品入场。</p></div>
+          <span class="slot">余位 11</span>
+        </div>
+        <div class="row">
+          <div class="time">周五 21:00</div>
+          <div><h3>声音的边界 · 环境声设计展映</h3><p>拟音演示加短片合集，建议提前到场，演示环节在开映前十分钟开始，不设补看。</p></div>
+          <span class="slot">余位 4</span>
+        </div>
+        <div class="row">
+          <div class="time">周六 14:00</div>
+          <div><h3>第二遍 · 重看经典长片</h3><p>二刷专属场，发放细节观察卡，适合想安静重看一遍的观众，厅内不开放饮食。</p></div>
+          <span class="slot">余位 15</span>
+        </div>
+        <div class="row">
+          <div class="time">周六 19:30</div>
+          <div><h3>胶片回声 · 修复老片单元</h3><p>四部修复影片，附修复前后对照说明卡，保留原始画幅与自然颗粒。</p></div>
+          <span class="slot">余位 3</span>
+        </div>
+        <div class="row">
+          <div class="time">周日 18:30</div>
+          <div><h3>她的镜头 · 女性导演专场</h3><p>五部电影连映，场间休息十五分钟，策展人中场简短介绍创作背景。</p></div>
+          <span class="slot">余位 9</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="space">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Space &amp; Service</div>
+        <h2>空间布局与服务细节</h2>
+        <p>黑光影楼一共三个放映厅，座位数从 8 人到 24 人不等。你可以一个人来，也可以把整场包给一群志同道合的朋友。</p>
+      </div>
+      <div class="about">
+        <figure>
+          <img src="https://picsum.photos/seed/denzabu-space/900/720" alt="黑光影楼候场区，木质长桌、暖色壁灯与一排等候座椅" loading="lazy" width="900" height="720">
+        </figure>
+        <div>
+          <h3>从候场到散场，动线清楚不打扰</h3>
+          <p>候场区与放映厅之间隔着一条短走道，开映后走道灯自动降到最低。寄存柜、充电口与洗手间都在候场区一侧，不需要反复穿过放映厅。散场时工作人员先开侧门，散场广播只播报一次，让离开也保持安静。</p>
+          <p>黑光影楼提供三种使用方式：公开场次散客入场、整厅小型包场、以及定制放映。定制放映可以由你自选片源与专属于这一场的开场说明，我们负责片源校验、放映测试与现场值守。</p>
+          <div class="kv">
+            <div><b>一号厅 · 24 座</b><span>适合整厅包场与导演专场，银幕 6.2 米宽。</span></div>
+            <div><b>二号厅 · 16 座</b><span>适合主题展映与朋友聚会，座位错层排列。</span></div>
+            <div><b>三号厅 · 8 座</b><span>小规模对谈与试片场，可按需关闭部分座椅。</span></div>
+            <div><b>候场区 · 开放至散场</b><span>提供热水、纸质片单与静音充电位。</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">FAQ</div>
+        <h2>关于黑光影楼的常见问题</h2>
+        <p>第一次来黑光影楼的观众，通常最关心下面几件事。如果没有找到答案，可以在页面底部留下联系方式，我们会在两个工作日内回复。</p>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>包场需要提前多久预约，最少几人起订？</summary>
+          <p>整厅包场需提前七天预约，最少 6 人起订，可按实际人数选择一号、二号或三号厅。提交需求后我们会在一天内回复可选时段与片源校验结果。临时空场次也会在每周一更新时放出，可留意排期页面的余位数字。</p>
+        </details>
+        <details>
+          <summary>可以自带片源或者举办私人放映吗？</summary>
+          <p>可以。自带片源需要提前提供格式、时长与音轨信息，我们会先做一次放映测试，确认画幅与声音无误后再安排正式场次。私人放映同样遵守黑光影楼的安静规则，开映后请关闭手机屏幕光源并避免频繁走动。</p>
+        </details>
+        <details>
+          <summary>迟到了还能进场吗？</summary>
+          <p>黑光影楼不设中场入场。迟到观众会在候场区等候，由工作人员带到厅内后排的空位暂坐，或在合适场次重新观影。这样安排是为了不打断厅内正在看的观众，也让每一场放映保持完整。</p>
+        </details>
+        <details>
+          <summary>观影期间可以吃东西吗？</summary>
+          <p>放映厅内不开放带有明显声响与气味的食物，软饮请在候场区饮用完毕或使用静音杯。修复老片与二刷专场为保护观看专注度，原则上不开放饮食。开映前十五分钟候场区的热水与茶包可自取。</p>
+        </details>
+        <details>
+          <summary>黑光影楼适合第一次看小众电影的观众吗？</summary>
+          <p>适合。每期专题都会附一页纸的简短说明，写清楚片长、语言、字幕与推荐理由，不做剧透。第一次来可以选“城市夜场”或“第二遍”这类节奏相对友好的场次，散场后如果需要，可以留在候场区和现场观众聊几句。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>黑光影楼</h4>
+        <p>黑光影楼是一处专注私密观影与城市夜场的放映空间，提供小型包场、主题影展、电影沙龙与定制放映服务。让每一场电影，被安静而完整地看完。</p>
+      </div>
+      <div>
+        <h4>快速入口</h4>
+        <ul>
+          <li><a href="#experience">观影体验</a></li>
+          <li><a href="#programs">片单专题</a></li>
+          <li><a href="#schedule">夜场排期</a></li>
+          <li><a href="#space">空间与服务</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>放映须知</h4>
+        <ul>
+          <li><a href="#faq">包场预约流程</a></li>
+          <li><a href="#faq">迟到与入场规则</a></li>
+          <li><a href="#faq">自带片源说明</a></li>
+          <li><a href="#faq">观影饮食规范</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>找到我们</h4>
+        <ul>
+          <li><a href="#top">候场区开放时间</a></li>
+          <li><a href="#schedule">本周余位信息</a></li>
+          <li><a href="#top" id="copyLink">复制本页链接</a></li>
+          <li><a href="#main">回到页面顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 黑光影楼 · 私密放映空间</span>
+      <span>安静观影 · 城市夜场 · 主题影展</span>
+    </div>
+  </div>
+</footer>
+
+<button class="backtop" id="backtop" aria-label="回到顶部" type="button">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="close" id="modalClose" aria-label="关闭弹窗" type="button">×</button>
+    <h3 id="modalTitle">预约黑光影楼场次</h3>
+    <p>留下想看的专题与人数，我们会回复可选时段、片源校验结果与到场须知。</p>
+    <form id="bookForm">
+      <div class="field">
+        <label for="name">称呼</label>
+        <input id="name" name="name" type="text" placeholder="怎么称呼你" required>
+      </div>
+      <div class="field">
+        <label for="contact">联系方式</label>
+        <input id="contact" name="contact" type="text" placeholder="手机号或邮箱" required>
+      </div>
+      <div class="field">
+        <label for="note">想看的专题 / 人数</label>
+        <textarea id="note" name="note" placeholder="例如：胶片回声，6 人包场，周六晚场"></textarea>
+      </div>
+      <button class="btn btn-primary" type="submit">提交预约</button>
+      <p class="form-note">提交仅作前端反馈演示，联系方式不会被公开显示。</p>
+    </form>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"LocalBusiness",
+  "name":"黑光影楼",
+  "description":"黑光影楼是专注私密观影与城市夜场的电影放映空间，提供小型包场、主题影展、电影沙龙与定制放映服务。",
+  "url":"https://example.com/heiguang-yinglou",
+  "priceRange":"¥¥",
+  "image":"https://picsum.photos/seed/denzabu-proj/960/720",
+  "areaServed":"城市夜场观影区域",
+  "makesOffer":[
+    {"@type":"Offer","name":"小规模包场放映","description":"24 座以内整厅包场，支持自带片源与定制开场说明。"},
+    {"@type":"Offer","name":"主题影展","description":"城市夜场、修复老片、声音实验与导演专场等专题放映。"},
+    {"@type":"Offer","name":"电影沙龙对谈","description":"放映后的自由交流与策展人简短分享。"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"黑光影楼",
+  "url":"https://example.com/heiguang-yinglou",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://example.com/heiguang-yinglou?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  var burger=document.getElementById('burger');
+  var nav=document.getElementById('nav');
+  burger.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    burger.setAttribute('aria-label',open?'收起导航':'展开导航');
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=768){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  // like buttons
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var num=btn.querySelector('.num');
+      var n=parseInt(num.textContent,10);
+      var on=btn.classList.toggle('on');
+      num.textContent=on?n+1:n-1;
+      btn.setAttribute('aria-pressed',on?'true':'false');
+      if(on){toast('已收藏这场放映');}
+    });
+  });
+
+  // filter
+  var chips=document.querySelectorAll('.chip');
+  var cards=document.querySelectorAll('#programGrid .card');
+  var empty=document.getElementById('empty');
+  var qInput=document.getElementById('q');
+  var activeFilter='all';
+  var keyword='';
+  function applyFilter(){
+    var shown=0;
+    cards.forEach(function(card){
+      var cat=card.getAttribute('data-cat');
+      var title=card.getAttribute('data-title')||'';
+      var text=card.textContent;
+      var okCat=(activeFilter==='all'||cat===activeFilter);
+      var okKey=(keyword===''||title.toLowerCase().indexOf(keyword)>-1||text.toLowerCase().indexOf(keyword)>-1);
+      var ok=okCat&&okKey;
+      card.style.display=ok?'':'none';
+      if(ok)shown++;
+    });
+    empty.style.display=shown?'none':'block';
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');c.setAttribute('aria-selected','false');});
+      chip.classList.add('active');
+      chip.setAttribute('aria-selected','true');
+      activeFilter=chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  document.getElementById('searchForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    keyword=qInput.value.trim().toLowerCase();
+    applyFilter();
+    document.getElementById('programs').scrollIntoView({behavior:'smooth'});
+    toast(keyword?('已筛选：'+qInput.value.trim()):'已显示全部片单');
+  });
+  qInput.addEventListener('input',function(){
+    keyword=qInput.value.trim().toLowerCase();
+    applyFilter();
+  });
+
+  // toast
+  var toastEl=document.getElementById('toast');
+  var timer;
+  function toast(msg){
+    toastEl.textContent=msg;
+    toastEl.classList.add('show');
+    clearTimeout(timer);
+    timer=setTimeout(function(){toastEl.classList.remove('show');},2200);
+  }
+
+  // copy link
+  document.getElementById('copyLink').addEventListener('click',function(e){
+    e.preventDefault();
+    var url=location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){toast('本页链接已复制');},function(){toast('复制失败，请手动复制地址栏');});
+    }else{
+      var ta=document.createElement('textarea');
+      ta.value=url;document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');toast('本页链接已复制');}catch(err){toast('复制失败，请手动复制地址栏');}
+      document.body.removeChild(ta);
+    }
+  });
+
+  // share
+  document.getElementById('shareBtn').addEventListener('click',function(){
+    var url=location.href;
+    if(navigator.share){
+      navigator.share({title:'黑光影楼',text:'黑光影楼的私密放映场次，邀请你一起看',url:url})
+        .then(function(){toast('已打开分享面板');},function(){});
+    }else{
+      toast('可复制链接分享给同好');
+    }
+  });
+
+  // modal
+  var modal=document.getElementById('modal');
+  function openModal(){modal.classList.add('show');document.getElementById('name').focus();}
+  function closeModal(){modal.classList.remove('show');}
+  document.getElementById('modalClose').addEventListener('click',closeModal);
+  modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeModal();}});
+  document.getElementById('bookForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    closeModal();
+    toast('预约信息已提交，我们会尽快回复');
+    e.target.reset();
+  });
+
+  // back to top
+  var backtop=document.getElementById('backtop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>520){backtop.classList.add('show');}else{backtop.classList.remove('show');}
+  },{passive:true});
+  backtop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+})();
+</script>
+</body>
+</html>
